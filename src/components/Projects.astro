@@ -1,0 +1,47 @@
+---
+import info from "@/data/info.json";
+import { Badge } from "./ui/badge";
+
+const favorites = info.projects.filter(el => el.favorite);
+---
+
+<article>
+  <header>
+    <h2 class="text-lg font-bold mb-2">Proyectos destacados</h2>
+  </header>
+  <ul class="grid sm:grid-cols-2 gap-4">
+    {
+      favorites.map((project) => (
+        <li>
+          <article>
+            <header>
+              <h3 class="font-bold">{project.name}</h3>
+              <p class="text-pretty text-slate-700 dark:text-slate-400">
+                {project.description}
+              </p>
+            </header>
+            <ul class="flex flex-wrap gap-0.5 mt-2">
+              {project.technologies.map((tech) => (
+                <li>
+                  <Badge variant="secondary">{tech}</Badge>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+  <footer class="mt-5 print:hidden">
+    <p>
+      Puedes encontrar una <a
+        class="underline text-blue-500 hover:text-blue-900"
+        href="/projects">lista más amplia de mis proyectos dando click aquí</a
+      >. También puedes visitar mi <a
+        class="underline text-blue-500 hover:text-blue-900"
+        href={`https://github.com/${info.githubUsername}`}
+        target="_blank">perfil de GitHub</a
+      > para conocer los proyectos en los que estoy trabajando.
+    </p>
+  </footer>
+</article>

@@ -1,0 +1,27 @@
+---
+import info from "@/data/info.json";
+---
+
+<section>
+  <h2 class="text-lg font-bold mb-3">Experiencia Laboral</h2>
+
+  <ul class="flex flex-col gap-3">
+    {
+      info.experiences.map((work) => (
+        <li>
+          <article>
+            <header class="mb-2">
+              <p class="text-xs text-slate-800 dark:text-slate-300">
+                {work.init} - {work.finish}
+              </p>
+              <h3 class="font-bold">
+                {work.company} | {work.work}
+              </h3>
+            </header>
+            <p class="text-slate-700 dark:text-slate-400">{work.description}</p>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+</section>
