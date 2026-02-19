@@ -1,21 +1,24 @@
 ---
 import info from "@/data/info.json";
 import { Badge } from "./ui/badge";
+import { Code, Globe } from "lucide-react";
 
-const favorites = info.projects.filter(el => el.favorite);
+const favorites = info.projects.filter((el) => el.favorite);
 ---
 
 <article>
   <header>
-    <h2 class="text-lg font-bold mb-2">Proyectos destacados</h2>
+    <h2 class="text-lg font-bold mb-2 inline-flex gap-2">
+      <Code /> Proyectos destacados
+    </h2>
   </header>
   <ul class="grid sm:grid-cols-2 gap-4">
     {
       favorites.map((project) => (
         <li>
-          <article>
-            <header>
-              <h3 class="font-bold">{project.name}</h3>
+          <article class="border h-full p-4 rounded-md flex flex-col text-pretty">
+            <header class="mb-auto">
+              <h3 class="font-bold mb-1.5">{project.name}</h3>
               <p class="text-pretty text-slate-700 dark:text-slate-400">
                 {project.description}
               </p>
@@ -27,6 +30,17 @@ const favorites = info.projects.filter(el => el.favorite);
                 </li>
               ))}
             </ul>
+            {project.link && (
+              <footer class="mt-2">
+                <a
+                  href={project.link}
+                  class="text-blue-500 inline-flex items-center hover:underline"
+                  target="_blank"
+                >
+                  <Globe size={16} className="inline mr-1" /> Ir a la sitio web
+                </a>
+              </footer>
+            )}
           </article>
         </li>
       ))

@@ -4,12 +4,13 @@
     "email": "hola@danieldelarosa.com.mx",
     "title": "Desarrollador Full Stack | Ing. Desarrollo y Gestión de Software",
     "phone": "(781) 108 4478",
-    "biography": "Tengo 4 años de experiencia desarrollando sitios web, e-commerce y plataformas optimizadas. Así como también 2 años de automatizaciones, reduciendo hasta un 90% el error humano y velocidad de actividades repetitivas.",
-    "cvLink": "/Curriculum.pdf",
+    "biography": "Desarrollador Full-Stack con {YEAR_EXPERIENCE} años de experiencia creando plataformas web y e-commerce de alto rendimiento, enfocadas en optimización, automatización de procesos y crecimiento digital.",
+    "cvLink": "https://drive.google.com/file/d/1AAM4XGMcAm75l-VnARlNlytHXc6E2GhO/view?usp=sharing",
     "contactLink": "https://api.whatsapp.com/send/?phone=%2B527811084478&text=Hola%21%2C+me+encontre+tu+portafolio+y+me+gustaria+saber+mas+de+ti&type=phone_number&app_absent=0",
     "linkedinUsername": "danieldlr",
     "githubUsername": "DanielDevss",
     "address": "Guadalajara, Jal. Mx.",
+    "initDate": "2021-10-18",
     "skills": [
         "Laravel",
         "Nodejs",
@@ -25,20 +26,23 @@
         "Linux",
         "Apache",
         "Nginx",
-        "VPS"
+        "VPS",
+        "ORM"
     ],
     "projects": [
         {
             "name": "Solana Track",
             "description": "Sistema de inventario y reporteo para CEDIS y Agencias de Grupo Solana.",
             "technologies": ["Laravel", "MySQL", "API Rest", "Reportes Automaticos"],
-            "favorite": true
+            "favorite": true,
+            "link": null
         },
         {
             "name": "BYD Sitio web",
             "description": "Front-End y Back-end desarrollados para Grupo Solana.",
             "technologies": ["React", "Tailwindcss", "Laravel", "FilamentPHP", "Mail"],
-            "favorite": true
+            "favorite": true,
+            "link": "https://bydgaleriascoapa.com/"
         },
         {
             "name": "Tianguis Express",
@@ -68,37 +72,44 @@
             "name": "Complementi Muebles",
             "description": "E-commerce con punto de venta para venta de muebles de cocina. Estetica profesional y limpia.",
             "technologies": ["PHP", "MySQL", "Carga de productos", "React", "Tailwindcss"],
-            "favorite": false
+            "favorite": false,
+            "link": "https://complementi.netlify.app/"
         },
         {
             "name": "Toyota",
             "description": "Sitio web de Toyota desarollado para Grupo Solana.",
             "technologies": ["PHP", "MySQL", "Carga de productos", "React", "Tailwindcss"],
-            "favorite": false
+            "favorite": false,
+            "link": "https://www.toyotahermosillo.com/"
         },
         {
             "name": "Mercado Gratis",
             "description": "Marketplace con distribución de ganancias y comiciones.",
             "technologies": ["Laravel", "React", "Inertia", "Stripe", "Stripe Connect", "MySQL"],
-            "favorite": false
+            "favorite": false,
+            "link": "https://mercadogratis.com.mx/"
+
         },
         {
             "name": "Pepe Alonso Realtor",
             "description": "Portafolio inmobiliario de arquitecto.",
             "technologies": ["React", "PHP", "MySQL", "Carga de propiedades"],
-            "favorite": false
+            "favorite": false,
+            "link": null
         },
         {
             "name": "Libucerías",
             "description": "Sitio web informativo de desarrollo inmobiliario.",
             "technologies": ["HTML", "CSS"],
-            "favorite": false
+            "favorite": false,
+            "link": "https://libucerias.netlify.app/"
         },
         {
             "name": "Evolution Combat System",
             "description": "E-commerce y sistema escolar de una escuela de defensa personal.",
             "technologies": ["PHP", "React", "Stripe", "MySQL", "API Rest", "JQuery", "Bootstrap"],
-            "favorite": false
+            "favorite": false,
+            "link": "https://evolutioncombatsystems.netlify.app/"
         }
     ],
     "experiences": [

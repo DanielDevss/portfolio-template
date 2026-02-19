@@ -4,22 +4,36 @@ import GitHub from "@/components/icons/GitHub.astro";
 import LinkedIn from "@/components/icons/Linkedin.astro";
 import { buttonVariants } from "@/components/ui/button";
 import Image from "astro/components/Image.astro";
-import Avatar from "@/assets/images/avatar.png"
-import info from "@/data/info.json"
+import Avatar from "@/assets/images/avatar.png";
+import info from "@/data/info.json";
 ---
 
 <header class="flex items-center justify-between print:hidden">
-
-    <div class="flex items-center gap-3">
-        <Image src={Avatar} class="rounded-full" height={38} width={38} alt={"Avatar de DAniel de la Rosa"} />
-        <div class="hidden sm:inline-block">
-            <h2 class="font-bold">{info.shortName}</h2>
-            <p class="text-sm"><a href={`mailto:${info.email}`}>{info.email}</a></p>
-        </div>
+  <div class="flex items-center gap-3">
+    <Image
+      src={Avatar}
+      class="rounded-full"
+      height={38}
+      width={38}
+      alt={"Avatar de DAniel de la Rosa"}
+    />
+    <div class="hidden sm:inline-block">
+      <h2 class="font-bold">{info.shortName}</h2>
+      <p class="text-sm">
+        <a
+          class="hover:underline hover:opacity-70 transition-all"
+          href={`mailto:${info.email}`}>{info.email}</a
+        >
+      </p>
     </div>
+  </div>
 
   <nav class="flex gap-1">
-    <a href={`https://github.com/${info.githubUsername}`} target="_blank" class={buttonVariants({ variant: "outline", size: "icon" })}>
+    <a
+      href={`https://github.com/${info.githubUsername}`}
+      target="_blank"
+      class={buttonVariants({ variant: "outline", size: "icon" })}
+    >
       <GitHub />
     </a>
 
