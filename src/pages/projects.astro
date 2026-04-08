@@ -1,9 +1,10 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { projects } from "@/data/info.json";
-import Star from "@/components/icons/Star.astro";
 import { Separator } from "@/components/ui/separator";
-import { Globe } from "lucide-react";
+import { getCollection } from "astro:content";
+import ProjectItemList from "@/components/projects/ProjectItemList.astro";
+
+const projects = await getCollection("projects");
 ---
 
 <Layout>
@@ -23,35 +24,8 @@ import { Globe } from "lucide-react";
     </footer>
   </main>
   <Separator />
-  <ul>
-    {
-      projects.map((el) => (
-        <li class="mb-6">
-          <article>
-            <header>
-              <h2 class="flex flex-wrap gap-2 font-bold mb-1">
-                {el.name} {el.favorite && <Star width="16" class="inline" />}
-              </h2>
-              <p class="text-slate-700 dark:text-slate-400">{el.description}</p>
-              <p class="text-sm font-medium text-slate-500 dark:text-slate-300">
-                {el.technologies.join(", ")}.
-              </p>
-            </header>
-            {el.link && (
-              <footer class="mt-1">
-                <a
-                  class="text-blue-500 hover:underline inline-flex items-center"
-                  href={el.link}
-                  target="_blank"
-                >
-                  <Globe size={16} className="mr-2" />
-                  Ir al sitio web
-                </a>
-              </footer>
-            )}
-          </article>
-        </li>
-      ))
-    }
+
+  <ul class="flex flex-col gap-4">
+    {projects.map((el) => <ProjectItemList project={el} />)}
   </ul>
 </Layout>

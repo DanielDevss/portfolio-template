@@ -1,0 +1,83 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import { Separator } from "@/components/ui/separator";
+import { ExternalLink, GitBranch } from "lucide-react";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await project.render();
+---
+
+<Layout>
+  <main>
+    <a href="/projects" class="text-sm text-muted-foreground hover:text-primary hover:underline inline-block mb-4">
+      ← Volver a proyectos
+    </a>
+    <header class="mb-6">
+      <h1 class="text-3xl font-bold text-foreground">{project.data.title}</h1>
+      <p class="text-muted-foreground mt-2">
+        {project.data.description}
+      </p>
+      <p class="text-sm font-medium mt-3 text-primary">{project.data.tech}</p>
+    </header>
+
+    <Separator class="mb-6" />
+
+    {
+      project.data.img && (
+        <img
+          src={project.data.img}
+          alt={project.data.title}
+          class="w-full h-64 object-cover rounded-lg mb-6"
+        />
+      )
+    }
+
+    <div class="prose prose-slate dark:prose-invert max-w-none prose-headings:font-bold prose-h2:text-xl prose-h2:mt-6 prose-p:text-slate-700 dark:prose-p:text-slate-300 prose-li:text-slate-700 dark:prose-li:text-slate-300">
+      <Content />
+    </div>
+
+    <Separator className="my-4" />
+
+    <footer class="flex gap-4 mt-8">
+      {
+        project.data.url && (
+          <a
+            href={project.data.url}
+            class="text-primary hover:underline flex items-center gap-2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <ExternalLink size="18" />
+            Ver sitio web
+          </a>
+        )
+      }
+      {
+        project.data.repo && (
+          <a
+            href={project.data.repo}
+            class="text-primary hover:underline flex items-center gap-2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitBranch size="18" />
+            Ir al repositorio
+          </a>
+        )
+      }
+    </footer>
+
+    <a href="/projects" class="text-sm text-muted-foreground hover:text-primary hover:underline mt-8 inline-block">
+      ← Volver a proyectos
+    </a>
+  </main>
+</Layout>

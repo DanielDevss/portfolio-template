@@ -1,20 +1,14 @@
 ---
 import { Badge } from "./ui/badge";
-import info from "@/data/info.json";
-import { Stars } from "lucide-react";
+import info from "@/data/info.json"
 ---
-
 <section>
-  <h2 class="text-lg font-bold mb-2 inline-flex gap-2">
-    <Stars /> Habilidades y Herramientas
-  </h2>
-  <ul class="flex flex-wrap gap-1">
-    {
-      info.skills.map((skill) => (
-        <li>
-          <Badge variant="secondary">{skill}</Badge>
-        </li>
-      ))
-    }
-  </ul>
+    <h2 class="text-lg font-bold mb-2">Habilidades y Herramientas</h2>
+    <ul class="flex flex-wrap gap-1">
+        {info.skills.map((skill) => (
+            <li>
+                <Badge variant="secondary">{skill}</Badge>
+            </li>
+        ))}
+    </ul>
 </section>

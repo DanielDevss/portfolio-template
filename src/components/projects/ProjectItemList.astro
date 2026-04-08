@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ExternalLink, GitBranch } from "lucide-react";
+
+const { project } = Astro.props as {
+  project: CollectionEntry<"projects">;
+};
+---
+
+<li>
+  <article class="">
+    <header>
+      <a href={`/projects/${project.slug}`} class="group">
+        <h2 class="font-bold group-hover:underline group-hover:text-primary">
+          {project.data.title}
+        </h2>
+        <p class="text-muted-foreground">{project.data.description}</p>
+        <p class="text-sm font-bold">{project.data.tech}</p>
+      </a>
+    </header>
+    <footer class="mt-2 flex items-center gap-3">
+      {
+        project.data.url && (
+          <a
+            href={project.data.url}
+            class="text-blue-400 flex items-center gap-1 hover:underline text-sm"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <ExternalLink size="16" />
+            Ver sitio web
+          </a>
+        )
+      }
+      {
+        project.data.repo && (
+          <a
+            href={project.data.repo}
+            class="text-blue-400 flex items-center gap-1 hover:underline text-sm"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitBranch size="16" />
+            Ir al repositorio
+          </a>
+        )
+      }
+    </footer>
+  </article>
+</li>
